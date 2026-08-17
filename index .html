@@ -1,0 +1,917 @@
+<!DOCTYPE html>  <html lang="id">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width,initial-scale=1.0">  
+<title>ZAA JOKI ELITE</title>  <style>  
+*{  
+  margin:0;  
+  padding:0;  
+  box-sizing:border-box;  
+  font-family:Arial,sans-serif;  
+  scroll-behavior:smooth;  
+}  
+  
+:root{  
+  --blue:#008cff;  
+  --cyan:#00eaff;  
+  --dark:#020814;  
+}  
+  
+body{  
+  background:var(--dark);  
+  color:white;  
+  overflow-x:hidden;  
+}  
+  
+/* BACKGROUND */  
+body:before{  
+  content:"";  
+  position:fixed;  
+  width:450px;  
+  height:450px;  
+  left:-180px;  
+  top:-100px;  
+  background:#006eff;  
+  filter:blur(170px);  
+  opacity:.22;  
+  z-index:-5;  
+}  
+  
+body:after{  
+  content:"";  
+  position:fixed;  
+  width:400px;  
+  height:400px;  
+  right:-180px;  
+  bottom:-100px;  
+  background:#00d9ff;  
+  filter:blur(170px);  
+  opacity:.16;  
+  z-index:-5;  
+}  
+  
+/* PARTICLES */  
+.particles{  
+  position:fixed;  
+  inset:0;  
+  pointer-events:none;  
+  overflow:hidden;  
+  z-index:-1;  
+}  
+  
+.particles i{  
+  position:absolute;  
+  width:3px;  
+  height:3px;  
+  border-radius:50%;  
+  background:#00d9ff;  
+  box-shadow:0 0 12px #00d9ff;  
+  animation:particle 8s linear infinite;  
+}  
+  
+.particles i:nth-child(1){left:8%;animation-delay:0s}  
+.particles i:nth-child(2){left:20%;animation-delay:2s}  
+.particles i:nth-child(3){left:35%;animation-delay:4s}  
+.particles i:nth-child(4){left:52%;animation-delay:1s}  
+.particles i:nth-child(5){left:67%;animation-delay:3s}  
+.particles i:nth-child(6){left:82%;animation-delay:5s}  
+.particles i:nth-child(7){left:94%;animation-delay:6s}  
+  
+@keyframes particle{  
+  from{  
+    transform:translateY(110vh);  
+    opacity:0;  
+  }  
+  20%{opacity:1}  
+  80%{opacity:1}  
+  to{  
+    transform:translateY(-20vh);  
+    opacity:0;  
+  }  
+}  
+  
+.container{  
+  width:92%;  
+  max-width:1100px;  
+  margin:auto;  
+}  
+  
+/* NAV */  
+nav{  
+  height:75px;  
+  display:flex;  
+  justify-content:space-between;  
+  align-items:center;  
+  position:sticky;  
+  top:0;  
+  z-index:100;  
+  background:rgba(2,8,20,.78);  
+  backdrop-filter:blur(15px);  
+  border-bottom:1px solid rgba(0,180,255,.12);  
+}  
+  
+.logo{  
+  font-size:22px;  
+  font-weight:900;  
+}  
+  
+.logo span{  
+  color:var(--cyan);  
+  text-shadow:0 0 15px var(--cyan);  
+}  
+  
+.nav-btn{  
+  color:white;  
+  text-decoration:none;  
+  padding:10px 18px;  
+  border:1px solid #008cff;  
+  border-radius:25px;  
+  background:rgba(0,140,255,.08);  
+  transition:.3s;  
+}  
+  
+.nav-btn:hover{  
+  background:#008cff;  
+  box-shadow:0 0 25px #008cff;  
+}  
+  
+/* HERO */  
+.hero{  
+  min-height:650px;  
+  padding:60px 0 40px;  
+  text-align:center;  
+  position:relative;  
+}  
+  
+.badge{  
+  display:inline-block;  
+  padding:9px 18px;  
+  border-radius:30px;  
+  border:1px solid rgba(0,210,255,.35);  
+  color:#65ddff;  
+  background:rgba(0,140,255,.08);  
+  box-shadow:0 0 20px rgba(0,150,255,.12);  
+  animation:appear 1s ease;  
+}  
+  
+.hero h1{  
+  margin-top:25px;  
+  font-size:clamp(48px,11vw,88px);  
+  line-height:.92;  
+  background:linear-gradient(  
+    90deg,#fff,#00aaff,#00eaff,#008cff,#fff  
+  );  
+  background-size:300%;  
+  -webkit-background-clip:text;  
+  color:transparent;  
+  animation:gradient 5s linear infinite;  
+}  
+  
+@keyframes gradient{  
+  to{background-position:300%}  
+}  
+  
+.hero p{  
+  max-width:620px;  
+  margin:25px auto;  
+  color:#8da5bd;  
+  line-height:1.8;  
+}  
+  
+/* ANIME AREA */  
+.anime-box{  
+  position:relative;  
+  width:100%;  
+  max-width:470px;  
+  height:360px;  
+  margin:20px auto 5px;  
+  display:flex;  
+  justify-content:center;  
+  align-items:center;  
+}  
+  
+/* AURA */  
+.aura{  
+  position:absolute;  
+  width:260px;  
+  height:260px;  
+  border-radius:50%;  
+  background:#008cff;  
+  filter:blur(55px);  
+  opacity:.18;  
+  animation:aura 3s ease-in-out infinite;  
+}  
+  
+@keyframes aura{  
+  0%,100%{  
+    transform:scale(.9);  
+    opacity:.12;  
+  }  
+  50%{  
+    transform:scale(1.2);  
+    opacity:.28;  
+  }  
+}  
+  
+/* ANIME CHARACTER */  
+.anime{  
+  width:300px;  
+  height:330px;  
+  position:relative;  
+  animation:animeFloat 3.5s ease-in-out infinite;  
+  filter:drop-shadow(0 0 25px rgba(0,190,255,.35));  
+}  
+  
+@keyframes animeFloat{  
+  0%,100%{  
+    transform:translateY(5px);  
+  }  
+  50%{  
+    transform:translateY(-14px);  
+  }  
+}  
+  
+/* HEAD */  
+.head{  
+  position:absolute;  
+  width:145px;  
+  height:160px;  
+  background:#ffd8c2;  
+  border-radius:48% 48% 45% 45%;  
+  left:78px;  
+  top:38px;  
+  z-index:3;  
+}  
+  
+/* HAIR */  
+.hair{  
+  position:absolute;  
+  width:170px;  
+  height:145px;  
+  left:65px;  
+  top:20px;  
+  background:#071b3a;  
+  border-radius:55% 50% 30% 30%;  
+  z-index:4;  
+  box-shadow:0 0 20px rgba(0,140,255,.5);  
+}  
+  
+.hair:before,  
+.hair:after{  
+  content:"";  
+  position:absolute;  
+  background:#071b3a;  
+  width:65px;  
+  height:130px;  
+  top:55px;  
+  transform:rotate(25deg);  
+  border-radius:50%;  
+}  
+  
+.hair:before{  
+  left:-25px;  
+}  
+  
+.hair:after{  
+  right:-25px;  
+  transform:rotate(-25deg);  
+}  
+  
+/* HAIR SPIKES */  
+.spike{  
+  position:absolute;  
+  background:#0a2d5b;  
+  width:55px;  
+  height:85px;  
+  top:-35px;  
+  clip-path:polygon(50% 0,100% 100%,0 100%);  
+  z-index:5;  
+}  
+  
+.s1{left:70px;transform:rotate(-20deg)}  
+.s2{left:105px;top:-45px}  
+.s3{left:140px;transform:rotate(20deg)}  
+  
+/* EYES */  
+.eye{  
+  position:absolute;  
+  width:34px;  
+  height:25px;  
+  background:white;  
+  border-radius:50%;  
+  top:100px;  
+  z-index:6;  
+  overflow:hidden;  
+}  
+  
+.eye:after{  
+  content:"";  
+  position:absolute;  
+  width:11px;  
+  height:19px;  
+  background:#008cff;  
+  border-radius:50%;  
+  left:12px;  
+  top:3px;  
+  box-shadow:0 0 10px #00eaff;  
+}  
+  
+.eye.left{left:95px}  
+.eye.right{left:150px}  
+  
+/* FACE */  
+.mouth{  
+  position:absolute;  
+  width:35px;  
+  height:12px;  
+  border-bottom:3px solid #c56f76;  
+  border-radius:50%;  
+  top:143px;  
+  left:132px;  
+  z-index:6;  
+}  
+  
+/* BODY */  
+.body{  
+  position:absolute;  
+  width:190px;  
+  height:145px;  
+  background:linear-gradient(135deg,#061a36,#008cff);  
+  left:55px;  
+  top:175px;  
+  border-radius:35px 35px 15px 15px;  
+  z-index:2;  
+  box-shadow:0 0 25px rgba(0,140,255,.3);  
+}  
+  
+/* COLLAR */  
+.collar{  
+  position:absolute;  
+  width:65px;  
+  height:55px;  
+  background:white;  
+  left:117px;  
+  top:178px;  
+  z-index:5;  
+  clip-path:polygon(0 0,100% 0,70% 100%,50% 70%,30% 100%);  
+}  
+  
+/* TIE */  
+.tie{  
+  position:absolute;  
+  width:18px;  
+  height:65px;  
+  background:#00d9ff;  
+  left:140px;  
+  top:200px;  
+  z-index:6;  
+  clip-path:polygon(50% 0,100% 25%,70% 100%,50% 85%,30% 100%,0 25%);  
+}  
+  
+/* ARMS */  
+.arm{  
+  position:absolute;  
+  width:55px;  
+  height:130px;  
+  background:#071b3a;  
+  border-radius:30px;  
+  top:180px;  
+  z-index:1;  
+}  
+  
+.arm.left{  
+  left:35px;  
+  transform:rotate(18deg);  
+}  
+  
+.arm.right{  
+  right:35px;  
+  transform:rotate(-18deg);  
+}  
+  
+/* ENERGY */  
+.energy{  
+  position:absolute;  
+  width:100%;  
+  height:100%;  
+  pointer-events:none;  
+}  
+  
+.energy span{  
+  position:absolute;  
+  border:2px solid #00d9ff;  
+  border-radius:50%;  
+  opacity:.5;  
+  animation:energy 3s linear infinite;  
+}  
+  
+.energy span:nth-child(1){  
+  width:280px;  
+  height:100px;  
+  left:95px;  
+  top:135px;  
+  transform:rotate(-20deg);  
+}  
+  
+.energy span:nth-child(2){  
+  width:250px;  
+  height:90px;  
+  left:110px;  
+  top:150px;  
+  transform:rotate(20deg);  
+  animation-delay:1s;  
+}  
+  
+@keyframes energy{  
+  0%{  
+    transform:scale(.8) rotate(0);  
+    opacity:.7;  
+  }  
+  100%{  
+    transform:scale(1.3) rotate(180deg);  
+    opacity:0;  
+  }  
+}  
+  
+/* BUTTONS */  
+.hero-buttons{  
+  display:flex;  
+  justify-content:center;  
+  gap:12px;  
+  flex-wrap:wrap;  
+  margin-top:20px;  
+}  
+  
+.btn{  
+  display:inline-block;  
+  padding:14px 24px;  
+  border-radius:13px;  
+  text-decoration:none;  
+  font-weight:bold;  
+  transition:.3s;  
+}  
+  
+.primary{  
+  color:white;  
+  background:linear-gradient(135deg,#0077ff,#00cfff);  
+  box-shadow:0 0 25px rgba(0,160,255,.35);  
+}  
+  
+.primary:hover{  
+  transform:translateY(-4px);  
+  box-shadow:0 0 40px rgba(0,200,255,.7);  
+}  
+  
+.secondary{  
+  color:white;  
+  border:1px solid rgba(255,255,255,.15);  
+  background:rgba(255,255,255,.04);  
+}  
+  
+/* STATS */  
+.stats{  
+  display:grid;  
+  grid-template-columns:repeat(3,1fr);  
+  gap:15px;  
+  margin:25px 0 80px;  
+}  
+  
+.stat{  
+  padding:25px 10px;  
+  text-align:center;  
+  border-radius:20px;  
+  background:rgba(5,22,43,.7);  
+  border:1px solid rgba(0,150,255,.12);  
+  transition:.3s;  
+}  
+  
+.stat:hover{  
+  transform:translateY(-6px);  
+  border-color:#008cff;  
+  box-shadow:0 0 30px rgba(0,140,255,.18);  
+}  
+  
+.stat h2{  
+  color:#45dcff;  
+  font-size:29px;  
+  text-shadow:0 0 15px #00bfff;  
+}  
+  
+.stat p{  
+  color:#71879f;  
+  font-size:11px;  
+  margin-top:5px;  
+}  
+  
+/* SECTIONS */  
+section{  
+  scroll-margin-top:90px;  
+}  
+  
+.section-title{  
+  text-align:center;  
+  margin-bottom:35px;  
+}  
+  
+.section-title h2{  
+  font-size:33px;  
+}  
+  
+.section-title p{  
+  color:#71879f;  
+  margin-top:8px;  
+}  
+  
+/* CARDS */  
+.cards{  
+  display:grid;  
+  grid-template-columns:repeat(3,1fr);  
+  gap:18px;  
+}  
+  
+.card{  
+  padding:25px;  
+  border-radius:22px;  
+  background:linear-gradient(  
+    145deg,  
+    rgba(8,31,58,.8),  
+    rgba(2,12,25,.8)  
+  );  
+  border:1px solid rgba(0,150,255,.12);  
+  transition:.4s;  
+  position:relative;  
+  overflow:hidden;  
+}  
+  
+.card:before{  
+  content:"";  
+  position:absolute;  
+  width:130px;  
+  height:130px;  
+  right:-70px;  
+  top:-70px;  
+  background:#008cff;  
+  filter:blur(70px);  
+  opacity:.18;  
+}  
+  
+.card:hover{  
+  transform:translateY(-8px);  
+  border-color:#008cff;  
+  box-shadow:0 0 35px rgba(0,140,255,.16);  
+}  
+  
+.icon{  
+  font-size:37px;  
+  margin-bottom:17px;  
+}  
+  
+.card h3{  
+  margin-bottom:10px;  
+}  
+  
+.card p{  
+  color:#8197ae;  
+  font-size:14px;  
+  line-height:1.7;  
+  margin-bottom:17px;  
+}  
+  
+.price{  
+  color:#42d8ff;  
+  font-size:23px;  
+  font-weight:bold;  
+  text-shadow:0 0 15px rgba(0,200,255,.4);  
+}  
+  
+.card .btn{  
+  width:100%;  
+  text-align:center;  
+  margin-top:20px;  
+}  
+  
+/* JOKI */  
+.joki{  
+  margin-top:90px;  
+}  
+  
+.joki .section-title p{  
+  color:#42d8ff;  
+  font-weight:bold;  
+}  
+  
+.contact-card{  
+  min-height:280px;  
+  display:flex;  
+  flex-direction:column;  
+  justify-content:space-between;  
+}  
+  
+/* ABOUT */  
+.about{  
+  margin:90px 0;  
+  padding:45px 20px;  
+  text-align:center;  
+  border-radius:28px;  
+  background:rgba(0,130,255,.06);  
+  border:1px solid rgba(0,150,255,.15);  
+}  
+  
+.about h2{  
+  margin-bottom:15px;  
+}  
+  
+.about p{  
+  max-width:700px;  
+  margin:auto;  
+  color:#8197ae;  
+  line-height:1.8;  
+}  
+  
+/* FOOTER */  
+footer{  
+  text-align:center;  
+  padding:35px 10px;  
+  border-top:1px solid rgba(255,255,255,.07);  
+  color:#536b83;  
+  font-size:13px;  
+}  
+  
+/* WHATSAPP */  
+.wa{  
+  position:fixed;  
+  right:20px;  
+  bottom:20px;  
+  width:62px;  
+  height:62px;  
+  display:flex;  
+  align-items:center;  
+  justify-content:center;  
+  border-radius:50%;  
+  background:#00d66b;  
+  color:white;  
+  text-decoration:none;  
+  font-size:27px;  
+  z-index:200;  
+  animation:pulse 2s infinite;  
+}  
+  
+@keyframes pulse{  
+  50%{  
+    box-shadow:0 0 35px rgba(0,214,107,.8);  
+  }  
+}  
+  
+/* MOBILE */  
+@media(max-width:700px){  
+  
+  .container{  
+    width:90%;  
+  }  
+  
+  .hero{  
+    min-height:700px;  
+  }  
+  
+  .anime-box{  
+    transform:scale(.82);  
+    margin-top:-10px;  
+    margin-bottom:-20px;  
+  }  
+  
+  .hero h1{  
+    font-size:54px;  
+  }  
+  
+  .stats{  
+    grid-template-columns:repeat(3,1fr);  
+    gap:8px;  
+  }  
+  
+  .stat{  
+    padding:18px 5px;  
+  }  
+  
+  .stat h2{  
+    font-size:21px;  
+  }  
+  
+  .stat p{  
+    font-size:9px;  
+  }  
+  
+  .cards{  
+    grid-template-columns:1fr;  
+  }  
+}  
+</style>  </head>  <body>  <!-- PARTICLES -->  <div class="particles">  
+  <i></i><i></i><i></i><i></i>  
+  <i></i><i></i><i></i>  
+</div>  <div class="container">  <!-- NAVBAR -->  <nav>  
+  <div class="logo">  
+    ZAA <span>JOKI ELITE</span>  
+  </div>  <a class="nav-btn"  
+href="https://wa.me/628872331643">
+Contact
+</a>
+
+</nav>  <!-- HERO -->  <section class="hero">    <div class="badge">  
+    ⚡ ZAA JOKI ELITE • OPEN 24/7  
+  </div>    <!-- ANIME -->    <div class="anime-box">  <div class="aura"></div>  
+
+<div class="energy">  
+  <span></span>  
+  <span></span>  
+</div>  
+
+<div class="anime">  
+
+  <div class="hair">  
+    <div class="spike s1"></div>  
+    <div class="spike s2"></div>  
+    <div class="spike s3"></div>  
+  </div>  
+
+  <div class="head">  
+    <div class="eye left"></div>  
+    <div class="eye right"></div>  
+    <div class="mouth"></div>  
+  </div>  
+
+  <div class="body"></div>  
+
+  <div class="collar"></div>  
+
+  <div class="tie"></div>  
+
+  <div class="arm left"></div>  
+  <div class="arm right"></div>  
+
+</div>
+
+  </div>    <h1>  
+    ZAA JOKI<br>ELITE  
+  </h1>    <p>  
+    Jasa joki dengan pelayanan cepat, responsif,  
+    dan mudah. Pilih paket yang kamu butuhkan  
+    lalu langsung hubungi admin.  
+  </p>    <div class="hero-buttons">  <a class="btn primary"  
+   href="https://wa.me/628872331643?text=Halo%20Admin%20ZAA%20JOKI%20ELITE">  
+  💬 Pesan Sekarang  
+</a>  
+
+<a class="btn secondary"  
+   href="#layanan">  
+  🔥 Lihat Layanan  
+</a>
+
+  </div>  </section>  <!-- STATS -->  <div class="stats">    <div class="stat">  
+    <h2>24/7</h2>  
+    <p>ONLINE</p>  
+  </div>    <div class="stat">  
+    <h2>100%</h2>  
+    <p>RESPONSIF</p>  
+  </div>    <div class="stat">  
+    <h2>FAST</h2>  
+    <p>PROCESS</p>  
+  </div>  </div>  <!-- LAYANAN -->  <section id="layanan">    <div class="section-title">  
+    <h2>🔥 Layanan Kami</h2>  
+    <p>Pilih layanan yang kamu butuhkan</p>  
+  </div>    <div class="cards">  <div class="card">  
+  <div class="icon">🎮</div>  
+  <h3>Joki Game</h3>  
+  <p>  
+    Bantuan joki game dan kebutuhan  
+    permainan dengan proses cepat.  
+  </p>  
+  <div class="price">Mulai 10K</div>  
+
+  <a class="btn primary"  
+     href="https://wa.me/628872331643?text=Halo%20Admin,%20saya%20mau%20Joki%20Game">  
+    💬 Pesan  
+  </a>  
+</div>  
+
+<div class="card">  
+  <div class="icon">🏆</div>  
+  <h3>Push Rank</h3>  
+  <p>  
+    Bantuan push rank dengan pelayanan  
+    praktis dan mudah.  
+  </p>  
+  <div class="price">Mulai 15K</div>  
+
+  <a class="btn primary"  
+     href="https://wa.me/628872331643?text=Halo%20Admin,%20saya%20mau%20Push%20Rank">  
+    💬 Pesan  
+  </a>  
+</div>  
+
+<div class="card">  
+  <div class="icon">⚡</div>  
+  <h3>Custom</h3>  
+  <p>  
+    Punya kebutuhan khusus?  
+    Hubungi admin untuk konsultasi.  
+  </p>  
+  <div class="price">Chat Admin</div>  
+
+  <a class="btn primary"  
+     href="https://wa.me/628872331643?text=Halo%20Admin,%20saya%20mau%20Custom%20Joki">  
+    💬 Chat Admin  
+  </a>  
+</div>
+
+  </div>  </section>  <!-- JOKI KONTAK -->  <section class="joki" id="joki">    <div class="section-title">  
+    <h2>📱 JOKI KONTAK</h2>  
+    <p>BISMILAH JOKI KONTAK ZAA OPEN CUK✅</p>  
+  </div>    <div class="cards">  <div class="card contact-card">  
+  <div>  
+    <div class="icon">🔥</div>  
+    <h3>PAKET 500P</h3>  
+    <p>1H SW + TEBAR ALL GB🔥</p>  
+    <div class="price">500P</div>  
+  </div>  
+
+  <a class="btn primary"  
+     href="https://wa.me/628872331643?text=Halo%20Admin,%20saya%20mau%20paket%20Joki%20Kontak%20500P">  
+    💬 Pesan 500P  
+  </a>  
+</div>  
+
+<div class="card contact-card">  
+  <div>  
+    <div class="icon">⚡</div>  
+    <h3>PAKET 1K</h3>  
+    <p>2H SW + TEBAR ALL GB🔥</p>  
+    <div class="price">1K</div>  
+  </div>  
+
+  <a class="btn primary"  
+     href="https://wa.me/628872331643?text=Halo%20Admin,%20saya%20mau%20paket%20Joki%20Kontak%201K">  
+    💬 Pesan 1K  
+  </a>  
+</div>  
+
+<div class="card contact-card">  
+  <div>  
+    <div class="icon">🚀</div>  
+    <h3>PAKET 2K</h3>  
+    <p>3H SW + TEBAR ALL GB🔥</p>  
+    <div class="price">2K</div>  
+  </div>  
+
+  <a class="btn primary"  
+     href="https://wa.me/628872331643?text=Halo%20Admin,%20saya%20mau%20paket%20Joki%20Kontak%202K">  
+    💬 Pesan 2K  
+  </a>  
+</div>  
+
+<div class="card contact-card">  
+  <div>  
+    <div class="icon">💎</div>  
+    <h3>PAKET 3K</h3>  
+    <p>4H SW + TEBAR ALL GB🔥</p>  
+    <div class="price">3K</div>  
+  </div>  
+
+  <a class="btn primary"  
+     href="https://wa.me/628872331643?text=Halo%20Admin,%20saya%20mau%20paket%20Joki%20Kontak%203K">  
+    💬 Pesan 3K  
+  </a>  
+</div>  
+
+<div class="card contact-card">  
+  <div>  
+    <div class="icon">👑</div>  
+    <h3>PAKET 4K</h3>  
+    <p>MANEN SW + TEBAR ALL GB🔥</p>  
+    <div class="price">4K</div>  
+  </div>  
+
+  <a class="btn primary"  
+     href="https://wa.me/628872331643?text=Halo%20Admin,%20saya%20mau%20paket%20Joki%20Kontak%204K%20MANEN">  
+    💬 Pesan 4K  
+  </a>  
+</div>
+
+  </div>  </section>  <!-- ABOUT -->  <section class="about">    <h2>💙 ZAA JOKI ELITE</h2>    <p>  
+    Website jasa joki dengan desain anime blue neon,  
+    animasi modern, tampilan responsif, dan tombol  
+    pemesanan langsung ke WhatsApp.  
+  </p>    <br>  <a class="btn primary"  
+href="https://wa.me/628872331643?text=Halo%20Admin%20ZAA%20JOKI%20ELITE">
+💬 Hubungi Admin
+</a>
+
+</section>  <footer>  
+  © 2026 ZAA JOKI ELITE  
+  <br><br>  
+  ⚡ FAST • SIMPLE • RESPONSIVE  
+</footer>  </div>  <!-- WHATSAPP -->  <a class="wa"  
+href="https://wa.me/628872331643?text=Halo%20Admin%20ZAA%20JOKI%20ELITE">
+💬
+</a>
+
+</body>  
+</html>  
